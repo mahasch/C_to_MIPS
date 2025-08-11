@@ -29,3 +29,34 @@ all other object files ($(OBJS)) from your .cpp source files
 
 The command line to link everything together is:
 g++ (with flags) followed by all .o files $^ is all dependencies, output to the target $@.
+
+## Node is a base struct (or class) for your Abstract Syntax Tree (AST) nodes.
+
+It acts as the common base type for all kinds of AST nodes (like number literals, boolean literals, etc.).
+
+The virtual ~Node() destructor means any derived class (like NumberLiteral, BooleanLiteral) will have its destructor called properly.
+
+You want this because your AST is made up of different types of nodes but you want to treat them generically as Node pointers in most places.
+
+### Why pointers?
+Because AST nodes usually form trees or graphs, and you want to work with references to nodes, not whole copies of the nodes.
+
+typedef std::vector<NodePtr> List;
+This defines List as a vector of pointers to Node. It represents a list of nodes, like a list of expressions or statements.
+
+typedef List* ListPtr; means ListPtr is a pointer to that vector of nodes.
+
+typedef List* ListPtr;
+ListPtr is a pointer to a List (a pointer to the vector).
+
+So instead of passing around the vector directly, you pass a pointer to it.
+
+## Header files
+
+- ast.hpp is a header file. It usually contains:
+
+- Declarations of structs/classes.
+
+- Inline function definitions or very simple constructors.
+
+- Include guards (#ifndef AST_HPP ... #endif).

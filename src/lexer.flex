@@ -7,6 +7,9 @@
 extern "C" int fileno(FILE *stream);
 
 #include "parser.tab.hpp"
+#include <cstdlib>
+#include <iostream>
+#include <string>
 %}
 
 D			[0-9]
@@ -61,8 +64,8 @@ IS			(u|U|l|L)*
                       break;
                       case '\'': yylval.number=0x27;
                       break;
-                      case '"': yylval.number=0x22;
-                      break;
+                      // case '"': yylval.number=0x22;
+                      // break;
                       case '?': yylval.number=0x3f;
                       break;
                       case '\\': yylval.number=0x5c;

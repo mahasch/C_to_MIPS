@@ -4,7 +4,8 @@ CC = g++
 # your project will produce. Here, it’s bin/c_compiler 
 # (a file named c_compiler inside the bin directory).
 # CC: The compiler you use. Here g++ (GNU C++ compiler).
-CPPFLAGS += -std=c++17 -W -Wall -g -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function
+# CPPFLAGS += -std=c++17 -W -Wall -g -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function
+CPPFLAGS += -std=c++17 -g
 CPPFLAGS += -I include -I src
 
 HPPFILES := $(shell find include/ -type f -name "*.hpp")
